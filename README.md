@@ -1,12 +1,12 @@
 # reliable-udp-file-transfer
 
 # secure-edge-api-gateway
-Java API gateway that validates chat requests, identifies users, enforces tier-based Redis rate limits, and forwards approved requests to an AI backend.  
-CSC 138 Project 1  
+A Java-based reliable file-transfer system built over UDP with sliding windows, cumulative acknowledgments, retransmissions, congestion control, and a network-condition simulator.  
+CSC 138 Project 2  
   
-I implemented Gateway.java with the following methods: serve(), readRequest(), readLine(), currentWindow(), lookupTier(), and increment().  
+I implemented sender.java with the following methods: sendStep(), fillWindow(), handleAck(), handleAdvancingAck(), handleDuplicateAck(), handleTimeout(), applyAckCredits(), and updateRtt().  
 The rest of the files were provided by the project scaffolding.  
-This project implements a Java-based API gateway that accepts HTTP chat requests, validates and routes them, identifies users through a WHOIS service, tracks usage with Redis, enforces default and registered-user rate limits, and forwards approved queries to an AI backend. It includes supporting time, WHOIS, Redis, and fLLM services, along with clients, test data, startup scripts, and documentation for running the complete networked system.  
+This project implements reliable file transfer across an unreliable UDP network. The sender divides files into segments and uses sequence numbers, cumulative ACKs, RTT-based timers, timeout recovery, fast retransmission, congestion windows, and flow control to ensure delivery. The receiver validates, reassembles, and verifies transfers using checksums, while the proxy simulates packet loss, delay, jitter, reordering, and bandwidth limits to test the protocol under realistic network conditions.  
 
 __Stage A · Start the provided services__  
 **Terminal 1**  
